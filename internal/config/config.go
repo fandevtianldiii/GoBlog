@@ -13,6 +13,7 @@ type DBConfig struct {
 	User     string
 	Password string
 	DBName   string
+	DBUrl    string
 }
 
 func LoadConfig() (*Config, error) {
@@ -20,9 +21,10 @@ func LoadConfig() (*Config, error) {
 		DB: DBConfig{
 			Host:     env.GetStringValue("DB_HOST", "localhost"),
 			Port:     env.GetIntValue("DB_PORT", 5432),
-			User:     env.GetStringValue("DB_USER", "postgres"),
+			User:     env.GetStringValue("DB_USER", "user"),
 			Password: env.GetStringValue("DB_PASSWORD", "password"),
 			DBName:   env.GetStringValue("DB_NAME", "testdb"),
+			DBUrl:    env.GetStringValue("DB_URL", "sqlite:///testdb.db"),
 		},
 	}, nil
 }

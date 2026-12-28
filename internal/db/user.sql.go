@@ -20,14 +20,14 @@ INSERT INTO users (
     full_name
 ) VALUES (
     $1, $2, $3, $4
-) RETURNING id, username, email, password_hash, profile_pic_url, full_name, bio, is_private, verified, created_at, updated_at
+) RETURNING id, username, email, password_hash, full_name, profile_pic_url, bio, is_private, verified, created_at, updated_at
 `
 
 type CreateUserParams struct {
-	Username     string      `json:"username"`
-	Email        string      `json:"email"`
-	PasswordHash string      `json:"password_hash"`
-	FullName     pgtype.Text `json:"full_name"`
+	Username     string `json:"username"`
+	Email        string `json:"email"`
+	PasswordHash string `json:"password_hash"`
+	FullName     string `json:"full_name"`
 }
 
 func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) error {
@@ -46,10 +46,10 @@ FROM users WHERE username = $1 LIMIT 1
 `
 
 type GetUserByUsernameRow struct {
-	ID        int64       `json:"id"`
-	Username  string      `json:"username"`
-	FullName  pgtype.Text `json:"full_name"`
-	CreatedAt time.Time   `json:"created_at"`
+	ID        int64     `json:"id"`
+	Username  string    `json:"username"`
+	FullName  string    `json:"full_name"`
+	CreatedAt time.Time `json:"created_at"`
 }
 
 func (q *Queries) GetUserByUsername(ctx context.Context, username string) (GetUserByUsernameRow, error) {
@@ -70,10 +70,10 @@ FROM users ORDER BY created_at DESC
 `
 
 type GetUsersRow struct {
-	ID        int64       `json:"id"`
-	Username  string      `json:"username"`
-	FullName  pgtype.Text `json:"full_name"`
-	CreatedAt time.Time   `json:"created_at"`
+	ID        int64     `json:"id"`
+	Username  string    `json:"username"`
+	FullName  string    `json:"full_name"`
+	CreatedAt time.Time `json:"created_at"`
 }
 
 func (q *Queries) GetUsers(ctx context.Context) ([]GetUsersRow, error) {
@@ -109,7 +109,7 @@ SET
     profile_pic_url = COALESCE($3, profile_pic_url)
 WHERE
     username = $4
-RETURNING id, username, email, password_hash, profile_pic_url, full_name, bio, is_private, verified, created_at, updated_at
+RETURNING id, username, email, password_hash, full_name, profile_pic_url, bio, is_private, verified, created_at, updated_at
 `
 
 type UpdateUserParams struct {

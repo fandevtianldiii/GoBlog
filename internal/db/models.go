@@ -15,8 +15,8 @@ type User struct {
 	Username      string      `json:"username"`
 	Email         string      `json:"email"`
 	PasswordHash  string      `json:"password_hash"`
+	FullName      string      `json:"full_name"`
 	ProfilePicUrl pgtype.Text `json:"profile_pic_url"`
-	FullName      pgtype.Text `json:"full_name"`
 	Bio           pgtype.Text `json:"bio"`
 	IsPrivate     pgtype.Bool `json:"is_private"`
 	Verified      pgtype.Bool `json:"verified"`

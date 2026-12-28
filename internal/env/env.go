@@ -1,12 +1,14 @@
 package env
 
 import (
+	"fmt"
 	"os"
 	"strconv"
 )
 
 func GetStringValue(key, defaultValue string) string {
 	value, exists := os.LookupEnv(key)
+	fmt.Println(exists)
 	if !exists {
 		return defaultValue
 	}
